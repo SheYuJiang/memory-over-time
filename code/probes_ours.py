@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """probes_ours.py: room-402 scenario (S1 four changes, S2 late fact, S3 retraction) on fact_history.
 
-Machine: ZBOOKG8-2023PAL · Agent: Claude Code Opus 5.5 (Z14128) · Operator: Anton · 2026-11-08
+Agent: Claude Code Opus 5.5 · 2026-11-08
 Same events and checks as probes_graphiti_core.py (Graphiti upstream temporal core, oracle candidates).
 --broken: read-time closure disabled (every fact stays open), the run must turn red.
 Output: JSON receipt on stdout, rc 0 PASS / 1 FAIL. рельса: локально, 0 LLM, 0 сети.

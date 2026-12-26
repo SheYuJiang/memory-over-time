@@ -79,6 +79,32 @@ Systems compared: Mem0 OSS 2.2.1, Graphiti 0.31.2 (the open-source core of Zep),
 a read-time bitemporal fact log (`code/fact_history.py`), a time-stamped turn log
 (our baseline for free dialogue) and a full-context reader as an upper reference.
 
+## Tools for daily use
+
+Two small programs on top of `code/fact_history.py`. They are not part of the paper and its numbers do not depend on them.
+
+| Tool | What it does | Page |
+|---|---|---|
+| `tools/fact_extract.py` | a talk with a date becomes dated facts; a quote that is not in the talk is refused, doubtful facts go to a person | [docs/fact-extract.md](docs/fact-extract.md) |
+| `tools/fact_card.py` | a generated "what is true now" note that expires by itself when nobody confirms it | [docs/fact-card.md](docs/fact-card.md) |
+
+Try both on invented data, no model and no network:
+
+```bash
+python tools/fact_extract.py examples/talk.txt --date 2026-03-10 --root facts --answer examples/answer.json --apply
+python tools/fact_card.py --root facts --subject Anna --attribute residence --out anna.md
+python -m unittest discover -s tests
+```
+
+`code/fact_history.py` prints its messages in Russian. It is the exact file used for the paper, so it stays as it is.
+
+### What is not verified yet
+
+- How often a real model extracts facts correctly. The example uses a saved, invented answer.
+- Daily use. Both tools are new, shorter versions of internal scripts. Windows and Linux were not tried.
+- The current version by a second model. Models from OpenAI, Alibaba and xAI read an earlier version and voted against publishing, Moonshot's voted for. OpenAI's model read the next version and voted against again. The findings that we could reproduce in these two tools are now tests and are fixed.
+- The same review found three rare reading problems in `code/fact_history.py` itself (two records in one second, a line separator inside a value, a line that is not an object). They are not fixed here, because the file is the one used for the paper. See the open issues.
+
 ## Layout
 
 | Path | What |

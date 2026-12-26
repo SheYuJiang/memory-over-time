@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """sync_repo.py: copy the public subset of the kit into the GitHub clone, replacing local paths with env vars.
 
-Machine: ZBOOKG8-2023PAL · Agent: Claude Code Opus 5.5 (Z14128) · Operator: Anton · 2026-11-08
+Agent: Claude Code Opus 5.5 · 2026-11-08
 Never copies data/hub-raw (private), data/locomo/locomo10.json (not ours to redistribute) or secrets.
 Usage: python analysis/sync_repo.py <clone path>. Fails (rc 1) if any copied text file still contains a drive-letter path or a known private token.
 """
@@ -28,6 +28,7 @@ for d, names in copy.items():
         for a, b in SUBS.get(n, []):
             assert a in s, (n, a)
             s = s.replace(a, b)
+        s = re.sub(r"(?m)^Machine: [^\n]*?(?=Agent: )", "", s)  # machine names stay private
         (REPO / d / n).write_text(s, encoding="utf-8")
 for d in ("data/asof", "data/probes", "data/retrieval", "data/locomo-results", "prompts"):
     (REPO / d).mkdir(parents=True, exist_ok=True)

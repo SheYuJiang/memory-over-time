@@ -1,0 +1,7 @@
+[
+ {"subject": "Anna", "field": "residence", "value": "Bergen", "valid_from": null, "valid_to": null, "kind": "state", "confidence": "high", "quote": "I used to live in Bergen"},
+ {"subject": "Anna", "field": "residence", "value": "Porto", "valid_from": "2026-03-03", "valid_to": null, "kind": "event", "confidence": "high", "quote": "Last week I moved to Porto"},
+ {"subject": "Ben", "field": "role", "value": "head baker", "valid_from": null, "valid_to": null, "kind": "state", "confidence": "high", "quote": "I am the head baker at Willow Bakery now"},
+ {"subject": "Anna", "field": "plan", "value": "open a second shop in spring", "valid_from": null, "valid_to": null, "kind": "plan", "confidence": "medium", "quote": "We may open a second shop in spring"},
+ {"subject": "Ben", "field": "employer", "value": "Harbour Bakery", "valid_from": null, "valid_to": null, "kind": "state", "confidence": "high", "quote": "I work at Harbour Bakery"}
+]

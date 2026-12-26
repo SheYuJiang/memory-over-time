@@ -1,6 +1,6 @@
 """Process-local Mem0 providers; real cached E5, deliberately disabled inference.
 
-Machine: A-2022BAYAREA (Хаб) · Agent: Codex · Operator: Anton · 2026-11-03
+Agent: Codex · 2026-11-03
 Rail: local CPU model; no network/API. Only the runner config selects these adapters.
 The SDK's provider aliases are overridden in this process, never on disk.
 """

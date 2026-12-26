@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """retrieval_summary.py: aggregate recall@k of the 03.11 frozen retrieval bench (40 private notes, 24 answerable).
-Machine: ZBOOKG8-2023PAL · Agent: Claude Code Opus 5.5 (Z14128) · Operator: Anton · 2026-11-08
+Agent: Claude Code Opus 5.5 · 2026-11-08
 Recomputes R@1/5/10 from the per-question rank lists and gold support sets; publishes only aggregates and hashes
 (note ids are private vault slugs)."""
 import json, sys

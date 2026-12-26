@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """bench_mot.py: LoCoMo temporal subset (category 2) + room-402 probes on four memory systems.
 
-Machine: ZBOOKG8-2023PAL (author) -> runs on A-2022BAYAREA (hub) · Agent: Claude Code Opus 5.5 (Z14128) · Operator: Anton · 2026-11-08
+Agent: Claude Code Opus 5.5 · 2026-11-08
 
 Systems
   mem0      Mem0 OSS 2.2.1, infer=True (LLM fact extraction), local E5 embedder, embedded Qdrant, top_k=K

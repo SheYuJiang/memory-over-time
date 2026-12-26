@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Graphiti (открытый Zep) на подписке GLM Coding (anthropic-совместимый endpoint) против нашей истории лидов.
-Machine: A-2022BAYAREA (Хаб) · Agent: Claude Code H75300 · Operator: Anton · 2026-11-05
+Agent: Claude Code · 2026-11-05
 
 Вход: our_side_episodes.jsonl (те же 15 смен лидов сырым текстом) + our_side_asof.json (30 вопросов с эталоном).
 Graphiti сам извлекает факты LLM-ом, закрывает старые датой; ответ на дату D = рёбра лида, живые на D
 (valid_at <= D и invalid_at пуст или > D), эталон ищется строкой в тексте факта (судья без LLM).
 Эмбеддер: детерминированный хэш слов (0 сети, 0 загрузки), честно хуже настоящего; извлечение и
 закрытие фактов он не трогает. Телеметрия Graphiti выключена. Квитанция: graphiti_glm_asof.json.
-Ключ GLM из secrets/glm_coding.env, в вывод не печатается.
+Ключ GLM из локального env-файла, в вывод не печатается.
 """
 import asyncio
 import hashlib

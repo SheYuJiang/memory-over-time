@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """probes_mem0.py: room-402 scenario (S1, S2, S3) on Mem0 OSS 2.2.1 with LLM extraction, N runs.
 
-Machine: ZBOOKG8-2023PAL (author) -> A-2022BAYAREA · Agent: Claude Code Opus 5.5 (Z14128) · Operator: Anton · 2026-11-08
+Agent: Claude Code Opus 5.5 · 2026-11-08
 Events are fed as dated natural-language statements in the same order as probes_ours.py / probes_graphiti_core.py.
 After each phase the questions are answered by the shared reader (bench_mot.READER_MODEL) from Mem0 search hits
 (top 10, each hit shown with the date of the statement that produced it); a check passes when every question of

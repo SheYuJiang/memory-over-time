@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """make_numbers.py: every number in the paper comes from instrument JSON through this script.
 
-Machine: ZBOOKG8-2023PAL · Agent: Claude Code Opus 5.5 (Z14128) · Operator: Anton · 2026-11-08
+Agent: Claude Code Opus 5.5 · 2026-11-08
 Input  (relative to the kit):
   data/locomo-results/{ctx,ans,jud,ingest}_*.jsonl   LoCoMo temporal subset, bench_mot.py on the hub
   data/asof/*.json                                    30 as-of questions, pseudonymised (sanitize.py)

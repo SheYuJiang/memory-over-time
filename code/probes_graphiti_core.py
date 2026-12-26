@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Один объект, много событий во времени: Graphiti temporal core против нашего fact_history.
 
-Machine: A-2022BAYAREA (Хаб) · Agent: Claude Code · Operator: Anton · 2026-11-05
+Agent: Claude Code · 2026-11-05
 Сессия H35889, голосовая 001 xcae52950430309 (материалы к встречам Zep / Mem0 / Anima).
 
 Что меряем. Номер отеля room-402 проживает 4 смены жильца, ремонт, поздно пришедший факт и

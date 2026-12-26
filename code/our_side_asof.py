@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Наша сторона сравнения «память во времени»: вопросы «как было на дату D» по живой истории лидов.
-Machine: A-2022BAYAREA (Хаб) · Agent: Claude Code H75300 · Operator: Anton · 2026-11-05
+Agent: Claude Code · 2026-11-05
 
 Источник правды: object_history в leads.db (private CRM, path from LEADS_DB) (history_gen.py, включено 04.11).
 Каждая смена поля даёт 2 вопроса: «до смены» (эталон old_json) и «после» (эталон value_json).

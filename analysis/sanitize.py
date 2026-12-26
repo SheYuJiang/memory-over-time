@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """sanitize.py: pseudonymise the 15 real lead slugs in the as-of corpus before publication.
 
-Machine: ZBOOKG8-2023PAL · Agent: Claude Code Opus 5.5 (Z14128) · Operator: Anton · 2026-11-08
+Agent: Claude Code Opus 5.5 · 2026-11-08
 Input: data/hub-raw/zep-memory-20261103/{our_side_asof.json,our_side_episodes.jsonl,graphiti_*asof*.json} (private)
 Output: data/asof/ (public). Every slug token (len>=3) is replaced case-insensitively by Lead-NN; the script
 then fails (rc 1) if any original token survives in the output. The mapping itself is never written.
