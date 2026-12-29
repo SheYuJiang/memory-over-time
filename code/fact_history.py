@@ -46,6 +46,7 @@ import sys
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+import sqlite3
 
 HOST = os.environ.get("COMPUTERNAME") or socket.gethostname()
 
@@ -205,6 +206,48 @@ def _count(event: str, outcome: str, actor: str) -> None:
     except OSError:
         pass
 
+class FactHistorySQLiteAdapter(Store):
+    """Offline SQLite-backed bitemporal adapter compatible with sqlite-graph-memory."""
+
+    def __init__(self, db_path: Path | str = ":memory:"):
+        super().__init__(Path(db_path) if db_path != ":memory:" else Path("."))
+        self.db_path = str(db_path)
+        self._conn = sqlite3.connect(self.db_path)
+        self._conn.execute(
+            "CREATE TABLE IF NOT EXISTS fact_events ("
+            "seq INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL)"
+        )
+        self._conn.commit()
+
+    def _append(self, row: dict) -> None:
+        row.setdefault("node", HOST)
+        row.setdefault("recorded_at", _now())
+        self._conn.execute(
+            "INSERT INTO fact_events (payload) VALUES (?)",
+            (json.dumps(row, ensure_ascii=False),),
+        )
+        self._conn.commit()
+
+    def rows(self) -> list[dict]:
+        out = []
+        self.bad = self.lines = 0
+        for (payload,) in self._conn.execute("SELECT payload FROM fact_events ORDER BY seq"):
+            self.lines += 1
+            try:
+                out.append(json.loads(payload))
+            except json.JSONDecodeError:
+                self.bad += 1
+        return out
+
+    def live_values(self, subject: str, attribute: str, at: datetime,
+                    known_at: datetime | None = None) -> list[str]:
+        return sorted(
+            f["value"] for f in self.facts(known_at).values()
+            if f["subject"] == subject and f["attribute"] == attribute and _live_at(f, at)
+        )
+
+    def close(self) -> None:
+        self._conn.close()
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])

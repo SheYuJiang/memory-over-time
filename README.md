@@ -141,6 +141,8 @@ python code/bench_mot.py judge  --system mem0 --run r1
 python analysis/make_numbers.py
 ```
 
+> **Note on `fact-history-sqlite`:** The `fact-history-sqlite` stage (`python code/bench_mot.py fact-history-sqlite`) is an offline baseline running the in-repo `fact_history` store backed by SQLite — it does **not** exercise or benchmark the external `sqlite-graph-memory` package API.
+
 LLM calls go to an OpenAI-compatible endpoint (`PROXY` in `bench_mot.py`, key list read from
 `CLIPROXY_CONFIG`). Models used in the paper: extraction `gemini-3-flash`, reader `gpt-6-sol`,
 judge `grok-4.20-0309-non-reasoning`; override with `EXTRACT_MODEL`, `READER_MODEL`, `JUDGE_MODEL`.
